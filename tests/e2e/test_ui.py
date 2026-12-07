@@ -49,7 +49,13 @@ def add(page, company, position, status="Wishlist", applied_date=""):
     page.get_by_test_id("status").select_option(status)
     if applied_date:
         page.get_by_test_id("applied-date").fill(applied_date)
+    page.get_by_test_id("error").evaluate("el => el.textContent = ''")
     page.get_by_test_id("submit").click()
+    # Wait until the page has handled the answer: the form clears on success, or an error shows.
+    # Without this, a second add() can start typing before the first one resets the form.
+    page.wait_for_function("""() =>
+        document.querySelector('[data-testid=company]').value === '' ||
+        document.querySelector('[data-testid=error]').textContent !== ''""")
 
 
 def test_empty_state(page):

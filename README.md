@@ -1,6 +1,6 @@
 # Internship Tracker — QA Automation Project
 
-A small web app for tracking internship applications, built as the **system under test** for a QA portfolio project. The focus is the testing: a written test plan, 39 documented test cases mapped to requirements, **109 automated tests** across three levels, three real bug reports (two found by exploratory testing), and CI on every push.
+A small web app for tracking internship applications, built as the **system under test** for a QA portfolio project. The focus is the testing: a written test plan, 39 documented test cases mapped to requirements, **109 automated tests** across three levels, four real bug reports (two found by exploratory testing, one flaky test), and CI on every push.
 
 ## What's tested
 
@@ -14,7 +14,7 @@ Techniques: equivalence partitioning, boundary value analysis, state transition 
 
 - 📄 [Test plan](docs/TEST_PLAN.md) — scope, requirements, approach, exit criteria
 - ✅ [Test cases](docs/TEST_CASES.md) — 39 cases, each linked to a requirement and its automated test
-- 🐞 [Bug reports](docs/BUG_REPORTS.md) — one bug caught by the end-to-end tests and two found by exploratory testing, each with cause, fix and regression tests
+- 🐞 [Bug reports](docs/BUG_REPORTS.md) — one bug caught by the end-to-end tests, two found by exploratory testing, and one flaky test, each with cause and fix
 
 ## The app
 
@@ -31,16 +31,34 @@ Status workflow: `Wishlist → Applied → Interview → Offer → Accepted`, wi
 
 ## Run it
 
-```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+Run each line on its own. Text after `#` is a comment, not part of the command.
+
+**Windows (Command Prompt)**
+```bat
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
 python -m playwright install chromium
-
-flask --app "app:create_app('tracker.db')" run       # open http://127.0.0.1:5000
-pytest                     # all tests
-pytest -m "not e2e"        # unit + API only (no browser needed)
-pytest -m e2e              # browser tests only
 ```
+
+**macOS / Linux**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium
+```
+
+Then, with the virtual environment active (the prompt starts with `(.venv)`):
+
+```bash
+flask --app "app:create_app('tracker.db')" run    # then open http://127.0.0.1:5000
+pytest                                            # all tests
+pytest -m "not e2e"                               # unit + API only (no browser needed)
+pytest -m e2e                                     # browser tests only
+```
+
+Open a new terminal later? Activate the environment again first (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS/Linux).
 
 ## Project structure
 

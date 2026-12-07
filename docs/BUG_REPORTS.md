@@ -70,6 +70,25 @@ Bugs found while testing, written in the format I would file in a tracker.
 
 ---
 
+## BUG-004 — Flaky UI test: `test_duplicate_shows_error` fails on a slower laptop
+
+| Field | Value |
+|-------|-------|
+| Severity | Low (test code, not the app) |
+| Priority | High (a flaky test erodes trust in the whole suite) |
+| Found by | Running the suite locally on Windows: 108 passed, 1 failed; it passed in CI |
+| Status | Fixed |
+
+**Symptom:** `Locator expected to contain text 'already exists'`. The server log showed the second POST returned **400**, not 409.
+
+**Cause:** a race in the test helper `add()`. It clicked *Add* and returned at once. The second `add()` then typed the same company again, but the first request's success handler ran a moment later and **reset the form**, wiping what had just been typed. The second submit went out with an empty company, so the app correctly answered 400 "company is required".
+
+**Fix:** `add()` now waits until the page has handled the answer (the form is cleared on success, or an error is shown) before returning. The app itself was correct; only the test was timing-dependent.
+
+**Lesson:** a test that passes on one machine and fails on another usually waits on time, not on state. Wait for what the user would see.
+
+---
+
 ## Template
 
 ```
